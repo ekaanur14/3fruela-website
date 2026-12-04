@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "name": "Fruit Salad Small",
+    "category": "salad",
+    "price": 3000,
+    "unit": "cup kecil",
+    "tag": "BEST SELLER",
+    "desc": "Salad buah creamy untuk camilan manis.",
+    "image": "./assets/fruit_salad_small.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Fruit Salad Medium",
+    "category": "salad",
+    "price": 7000,
+    "unit": "cup medium",
+    "tag": "FAVORITE",
+    "desc": "Porsi lebih puas untuk dinikmati bersama.",
+    "image": "./assets/fruit_salad_medium.jpeg"
+  },
+  {
+    "id": 3,
+    "name": "Semangka Fresh",
+    "category": "fresh",
+    "price": 5000,
+    "unit": "cup",
+    "tag": "FRESH DAILY",
+    "desc": "Potongan semangka segar dan juicy.",
+    "image": "./assets/semangka_fresh.jpeg"
+  },
+  {
+    "id": 4,
+    "name": "Melon Fresh",
+    "category": "fresh",
+    "price": 7000,
+    "unit": "cup",
+    "tag": "FRESH DAILY",
+    "desc": "Melon manis, segar, dan menyenangkan.",
+    "image": "./assets/melon_fresh.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Mix Fruit",
+    "category": "fresh",
+    "price": 9000,
+    "unit": "cup",
+    "tag": "MIX & MATCH",
+    "desc": "Campuran buah segar dalam satu cup.",
+    "image": "./assets/mix_fruit.jpg"
+  }
+]

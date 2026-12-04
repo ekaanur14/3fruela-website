@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff8f1" />
+    <title>3FRUÉLA — Fresh Fruit & Fruit Salad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="top-note">
+      🍉 Freshly prepared • Order today, enjoy the freshness!
+    </div>
+    <header class="header">
+      <div class="nav">
+        <a class="logo" href="#">3FRU<span>É</span>LA 🍓</a>
+        <nav class="navlinks">
+          <a href="#home" onclick="showSlide('home', event)">Home</a
+          ><a href="#menu" onclick="showSlide('menu', event)">Menu</a
+          ><a href="#about" onclick="showSlide('about', event)">About Us</a
+          ><a href="#reviews" onclick="showSlide('reviews', event)">Ulasan</a>
+        </nav>
+        <button class="cart-open" onclick="openCart()">
+          🛒 Keranjang <b id="cart-count">0</b>
+        </button>
+      </div>
+    </header>
+
+    <main class="slides" id="slides">
+      <section class="hero slide active" id="home">
+        <div>
+          <span class="eyebrow">FRESH FRUIT, HAPPY MOOD ✿</span>
+          <h1>A little bowl of <em>happiness.</em></h1>
+          <p>
+            Kesegaran buah pilihan dalam setiap gigitan. Dari salad buah creamy
+            sampai potongan buah fresh, semuanya dibuat untuk bikin harimu lebih
+            ceria.
+          </p>
+          <a class="primary" href="#menu" onclick="showSlide('menu', event)"
+            >Belanja sekarang ♡</a
+          >
+          <div class="trust">
+            <span>✓ Fresh ingredients</span><span>✓ Made with love</span
+            ><span>✓ Easy WhatsApp order</span>
+          </div>
+        </div>
+        <img
+          class="hero-pic"
+          src="./assets/aneka_buah_segar.jpeg"
+          alt="Aneka buah segar"
+        />
+      </section>
+
+      <section class="section slide" id="menu">
+        <div class="section-head">
+          <h2>Our Fresh Menu ♡</h2>
+          <p>
+            Pilih favoritmu, masukkan ke keranjang, lalu checkout via WhatsApp.
+          </p>
+        </div>
+        <div class="filters">
+          <button class="filter active" onclick="filterProducts('all', this)">
+            Semua
+          </button>
+          <button class="filter" onclick="filterProducts('salad', this)">
+            Fruit Salad
+          </button>
+          <button class="filter" onclick="filterProducts('fresh', this)">
+            Fresh Fruit
+          </button>
+        </div>
+        <div class="products" id="products"></div>
+      </section>
+      <section class="about slide" id="about">
+        <div class="about-inner">
+          <h2>Freshness in Every Bite 🍈</h2>
+          <p>
+            3FRUÉLA hadir untuk menemani harimu dengan salad buah dan buah
+            potong yang segar. Kami percaya, camilan sederhana bisa jadi momen
+            kecil yang menyenangkan. Terima kasih sudah mendukung usaha kami!
+          </p>
+        </div>
+        <footer class="footer">
+          <h2>3FRUÉLA 🍓</h2>
+          <p>Fresh Fruit • Sweet Moments • Happy Life</p>
+          <p>© 2026 3FRUÉLA. Made with ♡</p>
+        </footer>
+      </section>
+
+      <section class="section slide review-section" id="reviews">
+        <div class="section-head">
+          <h2>Ulasan Pelanggan ♡</h2>
+          <p>Ceritakan pengalamanmu menikmati produk 3FRUÉLA.</p>
+        </div>
+        <div class="review-grid">
+          <form class="review-form" onsubmit="submitReview(event)">
+            <h3>Tulis Ulasan</h3>
+            <div class="field">
+              <label for="review-name">Nama *</label>
+              <input
+                id="review-name"
+                maxlength="60"
+                placeholder="Nama kamu"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="review-rating">Penilaian *</label>
+              <select id="review-rating" required>
+                <option value="">Pilih bintang</option>
+                <option value="5">★★★★★ — Sangat suka</option>
+                <option value="4">★★★★☆ — Suka</option>
+                <option value="3">★★★☆☆ — Cukup</option>
+                <option value="2">★★☆☆☆ — Kurang suka</option>
+                <option value="1">★☆☆☆☆ — Tidak suka</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="review-message">Ulasan *</label>
+              <textarea
+                id="review-message"
+                maxlength="500"
+                placeholder="Bagaimana pengalamanmu?"
+                required
+              ></textarea>
+            </div>
+            <button class="primary review-submit" type="submit">
+              Kirim Ulasan ♡
+            </button>
+            <p id="review-error" class="review-error" aria-live="polite"></p>
+            <p class="hint">
+              Ulasan disimpan di browser/perangkat ini.
+            </p>
+          </form>
+          <div class="review-list-wrap">
+            <h3>Ulasan Terbaru</h3>
+            <div id="reviews-list" class="review-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="overlay" id="overlay" onclick="closeCart()"></div>
+    <aside class="drawer" id="drawer" aria-label="Keranjang belanja">
+      <div class="drawer-head">
+        <h2>Keranjang Kamu 🛒</h2>
+        <button class="close" onclick="closeCart()" aria-label="Tutup">
+          ×
+        </button>
+      </div>
+      <div class="drawer-content">
+        <div id="cart-items"></div>
+        <div class="cart-total">
+          <span>Total belanja</span><span id="total">Rp0</span>
+        </div>
+        <div class="checkout-form">
+          <h3>Detail Pemesanan</h3>
+          <div class="field">
+            <label for="customer">Nama pemesan *</label
+            ><input id="customer" placeholder="Nama kamu" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="phone">Nomor HP pemesan *</label
+            ><input
+              id="phone"
+              type="tel"
+              placeholder="08xxxxxxxxxx"
+              autocomplete="tel"
+            />
+          </div>
+          <div class="field">
+            <label for="method">Metode penerimaan *</label
+            ><select id="method">
+              <option value="">Pilih metode</option>
+              <option>Ambil sendiri (pickup)</option>
+              <option>Diantar (delivery)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="address">Alamat pengantaran</label
+            ><textarea
+              id="address"
+              placeholder="Isi alamat lengkap jika memilih delivery"
+            ></textarea>
+          </div>
+          <div class="field">
+            <label for="payment">Metode pembayaran</label
+            ><select id="payment">
+              <option>Konfirmasi dengan penjual</option>
+              <option>Transfer bank</option>
+              <option>COD / Bayar saat diterima</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="notes">Catatan pesanan (opsional)</label
+            ><textarea
+              id="notes"
+              placeholder="Contoh: tanpa keju, patokan rumah, dll."
+            ></textarea>
+          </div>
+          <button class="wa-checkout" id="checkout" onclick="checkout()">
+            Pesan sekarang via WhatsApp ↗
+          </button>
+          <p class="hint">
+            Pesanan akan dikirim ke WhatsApp penjual untuk dikonfirmasi. Harga,
+            ongkir, stok, dan pembayaran final dikonfirmasi oleh penjual melalui
+            chat.
+          </p>
+        </div>
+      </div>
+    </aside>
+    <div class="toast" id="toast">Produk ditambahkan ke keranjang ♡</div>
+
+    <script>
+      /* GANTI nomor di bawah dengan nomor WhatsApp penjual.
+   Format: kode negara + nomor, tanpa +, spasi, atau strip.
+   Contoh Indonesia: 6281234567890 */
+      const SELLER_WA = "6287714148286";
+
+      let products = [];
+      let cart = JSON.parse(localStorage.getItem("3fruela-cart") || "[]");
+      const money = (n) => "Rp" + n.toLocaleString("id-ID");
+
+      function renderProducts(category = "all") {
+        const shown = products.filter(
+          (p) => category === "all" || p.category === category,
+        );
+        document.getElementById("products").innerHTML = shown
+          .map(
+            (p) => `
+ <article class="product">
+ <img src="${p.image}" alt="${p.name}" loading="lazy">
+ <div class="product-body"><span class="pill">${p.tag}</span><h3>${p.name}</h3>
+ <p>${p.desc}</p><div class="product-foot"><span class="price">${money(p.price)} <small style="font-size:10px;color:#998f84">/ ${p.unit}</small></span>
+ <button class="add" onclick="addToCart(${p.id})">+ Tambah</button></div></div></article>`,
+          )
+          .join("");
+      }
+      function filterProducts(category, btn) {
+        document
+          .querySelectorAll(".filter")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProducts(category);
+      }
+      function saveCart() {
+        localStorage.setItem("3fruela-cart", JSON.stringify(cart));
+      }
+      function addToCart(id) {
+        const p = products.find((x) => x.id === id),
+          item = cart.find((x) => x.id === id);
+        if (item) item.qty++;
+        else cart.push({ ...p, qty: 1 });
+        saveCart();
+        renderCart();
+        showToast("Produk ditambahkan ke keranjang ♡");
+      }
+      function changeQty(id, delta) {
+        const item = cart.find((x) => x.id === id);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) cart = cart.filter((x) => x.id !== id);
+        saveCart();
+        renderCart();
+      }
+      function removeItem(id) {
+        cart = cart.filter((x) => x.id !== id);
+        saveCart();
+        renderCart();
+      }
+      function renderCart() {
+        const count = cart.reduce((s, p) => s + p.qty, 0),
+          total = cart.reduce((s, p) => s + p.price * p.qty, 0);
+        document.getElementById("cart-count").textContent = count;
+        document.getElementById("total").textContent = money(total);
+        const el = document.getElementById("cart-items");
+        if (!cart.length) {
+          el.innerHTML =
+            '<div class="empty"><div style="font-size:42px">🍉</div><b>Keranjangmu masih kosong</b><p>Yuk pilih buah favoritmu dulu!</p></div>';
+          document.getElementById("checkout").disabled = true;
+          return;
+        }
+        document.getElementById("checkout").disabled = false;
+        el.innerHTML = cart
+          .map(
+            (p) =>
+              `<div class="cart-row"><img src="${p.image}" alt=""><div><strong>${p.name}</strong><small>${money(p.price)} / ${p.unit}</small><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><b>${p.qty}</b><button onclick="changeQty(${p.id},1)">+</button><button class="remove" onclick="removeItem(${p.id})">Hapus</button></div></div><b style="font-size:12px">${money(p.price * p.qty)}</b></div>`,
+          )
+          .join("");
+      }
+      function openCart() {
+        document.getElementById("drawer").classList.add("show");
+        document.getElementById("overlay").classList.add("show");
+        document.body.style.overflow = "hidden";
+      }
+      function closeCart() {
+        document.getElementById("drawer").classList.remove("show");
+        document.getElementById("overlay").classList.remove("show");
+        document.body.style.overflow = "";
+      }
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 1900);
+      }
+      function checkout() {
+        if (!cart.length) {
+          showToast("Keranjang masih kosong");
+          return;
+        }
+        if (!/^62\d{8,15}$/.test(SELLER_WA)) {
+          alert(
+            "Nomor WhatsApp penjual belum benar. Silakan atur SELLER_WA di kode.",
+          );
+          return;
+        }
+        const name = document.getElementById("customer").value.trim();
+        const buyerPhone = document.getElementById("phone").value.trim();
+        const method = document.getElementById("method").value;
+        const address = document.getElementById("address").value.trim();
+        const payment = document.getElementById("payment").value;
+        const notes = document.getElementById("notes").value.trim();
+        if (!name || !buyerPhone || !method) {
+          alert("Mohon isi nama, nomor HP, dan metode penerimaan.");
+          return;
+        }
+        if (method.startsWith("Diantar") && !address) {
+          alert("Mohon isi alamat pengantaran.");
+          return;
+        }
+        const total = cart.reduce((s, p) => s + p.price * p.qty, 0);
+        const order = {
+          id: "FR-" + Date.now().toString().slice(-8),
+          items: cart.map((p) => ({
+            id: p.id,
+            name: p.name,
+            price: p.price,
+            qty: p.qty,
+          })),
+          total,
+        };
+        let msg = `Halo 3FRUÉLA! 🍓 Saya ingin memesan.\nNomor pesanan: ${order.id}\n\n`;
+        order.items.forEach(
+          (p) =>
+            (msg += `• ${p.name} (${p.qty} x ${money(p.price)}) = ${money(p.price * p.qty)}\n`),
+        );
+        msg += `\n*Total sementara: ${money(total)}*\n\n*Data Pemesan*\nNama: ${name}\nNo. HP: ${buyerPhone}\nPenerimaan: ${method}\n`;
+        if (address) msg += `Alamat: ${address}\n`;
+        msg += `Pembayaran: ${payment}\n`;
+        if (notes) msg += `Catatan: ${notes}\n`;
+        msg +=
+          "\nMohon konfirmasi ketersediaan produk, ongkir (jika delivery), dan total pembayaran final. Terima kasih! ♡";
+        window.open(
+          `https://wa.me/${SELLER_WA}?text=${encodeURIComponent(msg)}`,
+          "_blank",
+        );
+        cart = [];
+        saveCart();
+        renderCart();
+        document.getElementById("customer").value = "";
+        document.getElementById("phone").value = "";
+        document.getElementById("method").value = "";
+        document.getElementById("address").value = "";
+        document.getElementById("notes").value = "";
+        showToast("Pesanan dibuat! Lanjutkan konfirmasi di WhatsApp.");
+      }
+
+      function showSlide(id, event) {
+        if (event) event.preventDefault();
+        const target = document.getElementById(id);
+        if (!target) return;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, "", `#${id}`);
+      }
+      function escapeHTML(value) {
+        return String(value ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+      function renderReviews() {
+        const reviews = JSON.parse(
+            localStorage.getItem("3fruela-reviews") || "[]",
+        );
+        const list = document.getElementById("reviews-list");
+        if (!reviews.length) {
+            list.innerHTML =
+              '<div class="empty">Belum ada ulasan. Jadilah yang pertama berbagi pengalaman!</div>';
+            return;
+        }
+        list.innerHTML = reviews
+            .map((review) => {
+              const rating = Number(review.rating);
+              const safeRating =
+                Number.isInteger(rating) && rating >= 1 && rating <= 5
+                  ? rating
+                  : 0;
+              const date = new Date(review.createdAt);
+              const dateLabel = Number.isNaN(date.getTime())
+                ? ""
+                : date.toLocaleDateString("id-ID");
+              return `
+                <article class="review-card">
+                  <div class="review-card-top">
+                    <strong>${escapeHTML(review.name)}</strong>
+                    <time>${dateLabel}</time>
+                  </div>
+                  <div class="review-stars" aria-label="Rating ${safeRating} dari 5">
+                    ${"★".repeat(safeRating)}${"☆".repeat(5 - safeRating)}
+                  </div>
+                  <p>${escapeHTML(review.message).replace(/\n/g, "<br>")}</p>
+                </article>`;
+            })
+            .join("");
+      }
+      function submitReview(event) {
+        event.preventDefault();
+        const name = document.getElementById("review-name").value.trim();
+        const rating = Number(document.getElementById("review-rating").value);
+        const message = document
+            .getElementById("review-message")
+            .value.trim();
+        const error = document.getElementById("review-error");
+        error.textContent = "";
+        if (
+            !name ||
+            !message ||
+            !Number.isInteger(rating) ||
+            rating < 1 ||
+            rating > 5
+        ) {
+            error.textContent = "Mohon isi nama, penilaian, dan ulasan.";
+            return;
+        }
+
+        const reviews = JSON.parse(
+            localStorage.getItem("3fruela-reviews") || "[]",
+        );
+        reviews.unshift({
+            name,
+            rating,
+            message,
+            createdAt: new Date().toISOString(),
+        });
+        localStorage.setItem("3fruela-reviews", JSON.stringify(reviews));
+        event.currentTarget.reset();
+        renderReviews();
+        showToast("Terima kasih atas ulasanmu ♡");
+      }
+      renderCart();
+      renderReviews();
+      fetch("./products.json")
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`products.json gagal dimuat (${response.status})`);
+          }
+          return response.json();
+        })
+        .then((data) => {
+          if (
+            !Array.isArray(data) ||
+            data.some(
+              (product) =>
+                !Number.isInteger(product.id) ||
+                typeof product.name !== "string" ||
+                typeof product.category !== "string" ||
+                !Number.isFinite(product.price) ||
+                typeof product.unit !== "string" ||
+                typeof product.image !== "string",
+            )
+          ) {
+            throw new Error("Format data produk di products.json tidak valid.");
+          }
+          products = data;
+          renderProducts();
+        })
+        .catch((error) => {
+          console.error("Gagal memuat produk:", error);
+          document.getElementById("products").textContent =
+            "Menu gagal dimuat. Jalankan Jalankan Website.bat, lalu buka halaman melalui server lokal.";
+        });
+    </script>
+  </body>
+</html>
